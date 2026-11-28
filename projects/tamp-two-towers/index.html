@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Task and Motion Planning for Block Stacking | Sourav Selvaraj</title>
+    <meta name="author" content="Sourav Selvaraj">
+    <meta name="description" content="Our course project: a task and motion planner that stacks blocks with a simulated Franka arm, using PDDL task planning. I wrote most of the code that turns planned actions into arm motion.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="Task and Motion Planning for Block Stacking">
+    <meta property="og:description" content="Our course project: a task and motion planner that stacks blocks with a simulated Franka arm, using PDDL task planning. I wrote most of the code that turns planned actions into arm motion.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://souravselvaraj.github.io/projects/tamp-two-towers/">
+    <meta property="og:image" content="https://souravselvaraj.github.io/assets/img/projects/tamp_towers_still.jpg">
+    <link rel="canonical" href="https://souravselvaraj.github.io/projects/tamp-two-towers/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="/stylesheet.css">
+  </head>
+
+  <body>
+    <main class="project">
+      <nav class="project-nav"><a href="/">&larr; Sourav Selvaraj</a></nav>
+      <h1>Task and Motion Planning for Block Stacking</h1>
+      <div class="media-row">
+    <div class="media wide">
+        <video src="/assets/video/projects/tamp_towers.mp4" controls="" muted="" playsinline="" autoplay="" loop=""></video>
+    </div>
+</div>
+<div class="caption">
+    The two-tower goal in the Genesis simulator: the arm builds two three-block towers from scattered blocks. Full recording of Shuaib's August 2026 version, not sped up in editing.
+</div>
+
+<p>For RBE 550 Motion Planning at WPI, four of us built a task and motion planner for a simulated Franka arm. My teammates were <a href="https://github.com/AjayAdit">Ajay Adit J</a>, <a href="https://github.com/shuayyy">Mohamed Shuaib Nasurudeen</a> and <a href="https://github.com/shibuwu">shibuwu</a>.</p>
+
+<h2 id="method">Method</h2>
+
+<h3 id="symbolic-abstraction">Symbolic abstraction</h3>
+
+<p>Each cycle, we turn block centres, read from the simulator state, into PDDL facts. A block is <code class="language-plaintext highlighter-rouge">ontable</code> when its centre is within 3 cm of its resting height. Block a is <code class="language-plaintext highlighter-rouge">on</code> b when their centres are within 15 mm in XY and 40 ± 5 mm apart vertically. The <code class="language-plaintext highlighter-rouge">holding</code> and <code class="language-plaintext highlighter-rouge">handempty</code> facts come from the pick routine’s flag, not finger contact.</p>
+
+<h3 id="task-planning">Task planning</h3>
+
+<p>Pyperplan solves a fresh PDDL problem from those facts. The tower goals use A* over the classic <code class="language-plaintext highlighter-rouge">pickup</code>, <code class="language-plaintext highlighter-rouge">putdown</code>, <code class="language-plaintext highlighter-rouge">stack</code> and <code class="language-plaintext highlighter-rouge">unstack</code> domain. Its FF heuristic is not admissible, so plans need not be shortest.</p>
+
+<p>The 9+ block goal uses a second domain, where each of the 18 blocks has one named position. A block is <code class="language-plaintext highlighter-rouge">at-position</code> only within 2 mm of a named position, and <code class="language-plaintext highlighter-rouge">stack-at</code> needs the support already in place. Plain <code class="language-plaintext highlighter-rouge">pickup</code>, <code class="language-plaintext highlighter-rouge">unstack</code> and <code class="language-plaintext highlighter-rouge">putdown</code> handle blocks that are off their named positions, which at the start is every block. Enforced hill-climbing with FF plans the yellow blocks first, then the green ones.</p>
+
+<h3 id="arm-motion">Arm motion</h3>
+
+<p>Genesis inverse kinematics (IK) turns each hand target into joint targets, which we interpolate linearly for the PD controller. No sampling-based planner or collision checker runs. Instead, the hand crosses the table in straight 2 cm steps. Its height is meant to keep a held block at least 3 cm above every other block. The simulator compensates gravity on the arm but not the blocks.</p>
+
+<h3 id="pick-and-place">Pick and place</h3>
+
+<p>A pick stops 6 cm above its grasp height, opens, and descends over 1.5 s. The hand points straight down, tilting up to 35° only if IK fails there. The fingers close under position control and stall on the cube, so friction alone holds it. A 1.5 cm test lift marks the block as held only if it rose more than 8 mm.</p>
+
+<p>For a place, the wrist turns 90° when only the turned orientation keeps the open fingers off a neighbouring block. Above the target, up to 20 feedback corrections move the hand. They stop early if the block comes within 1 mm in XY. The arm then lowers the block to its seat and, above 1.5 mm of error, lifts 3 cm and retries, up to three descents. If the third misses, the block is released 3 cm above its seat.</p>
+
+<h3 id="execution-and-recovery">Execution and recovery</h3>
+
+<p>We execute only the first planned action, then re-read the scene and replan. Planning stops on an empty plan, so success only means the goal holds within the abstraction’s tolerances. The yellow blocks are not rechecked while the green ones are placed. After a failed test lift, the hand reads as empty, so the next cycle can replan the pick. A place error above 5 cm counts as a lost grasp, so the hand opens and the next cycle replans. Nothing checks the grasp during the carry. Planning also stops on a planner failure, a repeating first action or a cycle limit.</p>
+
+<h2 id="recordings">Recordings</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Course goal</th>
+      <th>Start</th>
+      <th>One recorded run shows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Two three-block towers</td>
+      <td>Scattered blocks</td>
+      <td>Both towers built</td>
+    </tr>
+    <tr>
+      <td>Two three-block towers</td>
+      <td>Pre-built six-block tower</td>
+      <td>Both towers built</td>
+    </tr>
+    <tr>
+      <td>One five-block tower</td>
+      <td>Scattered blocks</td>
+      <td>Tower built</td>
+    </tr>
+    <tr>
+      <td>One five-block tower</td>
+      <td>Pre-built six-block tower</td>
+      <td>Tower built</td>
+    </tr>
+    <tr>
+      <td>Tallest stable tower</td>
+      <td>Scattered blocks</td>
+      <td>Six blocks, then the tower fell as a seventh was held above it</td>
+    </tr>
+    <tr>
+      <td>Structure of 9+ blocks</td>
+      <td>Scattered blocks</td>
+      <td>A 12-block yellow cross and a 6-block green square</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="media-row">
+    <div class="media mid">
+        <video src="/assets/video/projects/tamp_towers_2.mp4" controls="" muted="" playsinline="" preload="metadata"></video>
+    </div>
+</div>
+<div class="caption">
+    The 9+ block goal in simulation: a two-layer yellow cross, then a hollow green square.
+</div>
+
+<p>Code: <a href="https://github.com/AjayAdit/Two-towers-and-beyond">github.com/AjayAdit/Two-towers-and-beyond</a></p>
+
+      <footer class="site-footer">
+        <p>Template from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.</p>
+      </footer>
+    </main>
+  </body>
+</html>
