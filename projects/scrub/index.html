@@ -1,307 +1,405 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> SCRUB | Sourav Selvaraj </title> <meta name="author" content="Sourav Selvaraj"> <meta name="description" content="An armless Unitree Go1 slides a trunk-mounted tool along a wall or column and works out which way the surface faces from the contact."> <meta name="keywords" content="robotics, legged robots, quadruped, humanoid, model predictive control, whole-body control, reinforcement learning, robot learning, WPI"> <meta property="og:site_name" content="Sourav Selvaraj"> <meta property="og:type" content="website"> <meta property="og:title" content="Sourav Selvaraj | SCRUB"> <meta property="og:url" content="https://souravselvaraj.github.io/projects/scrub/"> <meta property="og:description" content="An armless Unitree Go1 slides a trunk-mounted tool along a wall or column and works out which way the surface faces from the contact."> <meta property="og:image" content="https://souravselvaraj.github.io/assets/img/og-preview.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="SCRUB"> <meta name="twitter:description" content="An armless Unitree Go1 slides a trunk-mounted tool along a wall or column and works out which way the surface faces from the contact."> <meta name="twitter:image" content="https://souravselvaraj.github.io/assets/img/og-preview.jpg"> <script type="application/ld+json">
-    {
-        "author":
-        {
-            "@type": "Person",
-            "name": "Sourav Selvaraj"
-        },
-        "url": "https://souravselvaraj.github.io/projects/scrub/",
-        "@type": "WebSite",
-        "description": "An armless Unitree Go1 slides a trunk-mounted tool along a wall or column and works out which way the surface faces from the contact.",
-        "headline": "SCRUB",
-        
-        "sameAs": ["https://github.com/souravselvaraj","https://www.linkedin.com/in/souravselvaraj",null],
-        
-        "name": "Sourav Selvaraj",
-        "@context": "https://schema.org"
-    }
-  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
-  :root {
-    --max-content-width: 920px;
-  }
-</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="/assets/ambient/site.css?v=6"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A4%96&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://souravselvaraj.github.io/projects/scrub/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
-    initTheme();
-  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Sourav</span> Selvaraj </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/photography/">photography </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">SCRUB</h1> <p class="post-description">An armless Unitree Go1 slides a trunk-mounted tool along a wall or column and works out which way the surface faces from the contact.</p> </header> <article> <div class="row justify-content-center"> <div class="col-12 mt-3 mb-3"> <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"> <iframe src="https://www.youtube.com/embed/R2P-cebOBVM" title="SCRUB: Contact-Based Surface-Frame Estimation for Force–Motion Control with an Armless Quadruped" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" class="rounded z-depth-1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe> </div> </div> </div> <div class="caption"> Hardware video of our Unitree Go1. </div> <p>Our armless Unitree Go1 slides a trunk-mounted tool with a force sensor along an unmapped wall or column. I’ve led SCRUB since August 2025 in the <a href="https://www.wpi.edu/people/faculty/mmaghelih" rel="external nofollow noopener" target="_blank">ALMaS Research Group</a> at <a href="https://www.wpi.edu/" rel="external nofollow noopener" target="_blank">WPI</a>, advised by Dr. Mahdi Agheli.</p> <p>To hold a set push, SCRUB estimates which way the surface faces from two contact clues. One is the measured force. Focchi and colleagues used it for a sliding quadruped foot. The other is the sliding tool’s velocity, which lies in the surface. Earlier estimators for robot arms used it.</p> <p>My first estimator assumed the velocity lay in the surface at every instant. But the trunk-mounted tool moved in and out with every step. The estimator read that motion as the surface turning, and the Go1 fell while circling a column. Dropping velocity would leave the tilt along the slide unknown. So I subtracted the commanded inward push and averaged the leftover motion over each gait cycle. In a steady gait, most of it cancels. I also extended the Go1’s OCS2 MPC to plan the push with the body’s motion.</p> <div class="row justify-content-center"> <div class="col-sm-6 mt-3 mb-3"> <figure> <video src="/assets/video/projects/rescotq_cylinder.mp4" class="img-fluid rounded z-depth-1" width="100%" height="auto" controls="" muted=""></video> </figure> </div> <div class="col-sm-6 mt-3 mb-3"> <figure> <video src="/assets/video/projects/rescotq_flatwall.mp4" class="img-fluid rounded z-depth-1" width="100%" height="auto" controls="" muted=""></video> </figure> </div> </div> <div class="caption"> RViz views of an earlier controller version. </div> <h2 id="hardware-results">Hardware results</h2> <p>We tested on a flat OSB wall and a drywall column at a commanded 12 mm/s with a 10 N target. Each value is the median of five trials. Normal error is measured against a tape-measured model of each surface.</p> <table> <thead> <tr> <th>Surface</th> <th style="text-align: center">Trials completed</th> <th style="text-align: center">Surface-normal error (RMS)</th> <th style="text-align: center">Force error (RMS)</th> </tr> </thead> <tbody> <tr> <td>Wall (OSB)</td> <td style="text-align: center"><strong>5/5</strong></td> <td style="text-align: center"><strong>2.29°</strong></td> <td style="text-align: center"><strong>2.97 N</strong></td> </tr> <tr> <td>Column (drywall)</td> <td style="text-align: center"><strong>5/5</strong></td> <td style="text-align: center"><strong>2.48°</strong></td> <td style="text-align: center"><strong>2.06 N</strong></td> </tr> </tbody> </table> <p>All ten trials finished without a fall. On the column, each ablation got five trials and its own tuning. No orbit completed with the normal frozen at first contact or with either clue removed. Subtracting the push without averaging completed none. Neither did an earlier friction-fitting method, reimplemented in place of the force clue.</p> <p>Across 8 to 16 mm/s and 5 to 15 N targets, SCRUB completed 89 of 90 trials without retuning. Five trials per condition is a small sample. The commanded speed and the planner’s friction setting came from SCRUB’s own runs, so they may favor it. SCRUB needs a force sensor and assumes the tool slides.</p> <p>Under review at IEEE RA-L: S. Selvaraj, J. P. Espinosa Chessal, and M. Agheli, “SCRUB: Contact-Based Surface-Frame Estimation for Force–Motion Control with an Armless Quadruped.”</p> <p>Paper: <a href="https://arxiv.org/abs/2611.06649" rel="external nofollow noopener" target="_blank">arxiv.org/abs/2611.06649</a></p> <p>Video: <a href="https://youtu.be/R2P-cebOBVM" rel="external nofollow noopener" target="_blank">youtu.be/R2P-cebOBVM</a></p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Sourav Selvaraj. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. <script>
-(function () {
-  /* ambient boot: inline in footer_text so it runs as soon as the parser reaches the footer,
-     before first paint. Sets html[data-amb-phase] (+ cached html[data-amb-wx]) and makes the
-     theme toggle's "system" setting mean automatic (dark at night). ambient.js refines it.
-     Only block comments and explicit semicolons: survives HTML minification. */
-  try {
-    var d = document.documentElement;
-    var q = new URLSearchParams(location.search);
-    if (q.get("amb") === "0") return;
-    var A = (window.ambient = {});
-    A.load = function (k) {
-      try {
-        return JSON.parse(localStorage.getItem(k));
-      } catch (e) {
-        return null;
-      }
-    };
-    /* NOAA low-precision solar elevation in degrees (~0.1 deg). t: Date (UTC used internally);
-       lat, lon: degrees, north- and east-positive. */
-    A.solarElevation = function (t, lat, lon) {
-      var r = Math.PI / 180;
-      var n = Math.floor((t.getTime() - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5);
-      var m = t.getUTCHours() * 60 + t.getUTCMinutes() + t.getUTCSeconds() / 60;
-      var g = ((2 * Math.PI) / 365) * (n + (m / 60 - 12) / 24);
-      var eq = 229.18 * (7.5e-5 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-      var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-      var ha = ((m + eq + 4 * lon) / 4 - 180) * r;
-      var c = Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(ha);
-      return 90 - Math.acos(Math.max(-1, Math.min(1, c))) / r;
-    };
-    /* day: sun >= +6 deg; night: below civil twilight (< -6 deg); otherwise dawn or dusk by trend. */
-    A.phaseAt = function (t, lat, lon) {
-      var h = A.solarElevation(t, lat, lon);
-      if (h >= 6) return "day";
-      if (h < -6) return "night";
-      return A.solarElevation(new Date(t.getTime() + 6e5), lat, lon) > h ? "dawn" : "dusk";
-    };
-    A.now = function () {
-      var s = q.get("amb-time");
-      return s && !isNaN(Date.parse(s)) ? new Date(Date.parse(s)) : new Date();
-    };
-    var tz = "";
-    try {
-      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    } catch (e) {}
-    var now = A.now();
-    var p = A.load("amb.place.v1");
-    var ql = /^(-?[\d.]+),(-?[\d.]+)$/.exec(q.get("amb-loc") || "");
-    if (ql) {
-      p = { tz: tz, lat: +ql[1], lon: +ql[2], label: "preview" };
-    } else if (!p || p.tz !== tz) {
-      if (!tz || /^(UTC|GMT|Etc\/)/.test(tz)) {
-        /* Zones the table cannot place (UTC, GMT, Etc/*, e.g. privacy browsers): Worcester, the same
-           fallback ambient.js uses, so the page does not switch phase or mode after first paint. */
-        p = { tz: tz, lat: 42.27, lon: -71.81, guess: true };
-      } else {
-        /* First visit or new time zone: guess from the UTC offset (offset minutes are UTC - local).
-           lon = -standard offset / 4; lat 40 N with northern DST, 35 S with southern DST, 25 N without. */
-        var y = now.getFullYear();
-        var jan = new Date(y, 0, 1).getTimezoneOffset();
-        var jul = new Date(y, 6, 1).getTimezoneOffset();
-        p = { tz: tz, lat: jan === jul ? 25 : jan < jul ? -35 : 40, lon: -Math.max(jan, jul) / 4, guess: true };
-      }
-    }
-    var phase = q.get("amb-phase");
-    if (!/^(dawn|day|dusk|night)$/.test(phase)) phase = A.phaseAt(now, p.lat, p.lon);
-    /* Cached weather only for the place it was fetched for (as ambient.js cachedWx), never for a guess. */
-    var w = A.load("amb.wx.v1");
-    var wx = w && w.wx && Date.now() - w.at < 3 * 36e5 && !p.guess && Math.abs(w.lat - p.lat) <= 0.5 && Math.abs(w.lon - p.lon) <= 0.5 ? w.wx : "";
-    if (/^(clear|partly|overcast|rain|snow|fog|storm)$/.test(q.get("amb-wx"))) wx = q.get("amb-wx");
-    d.setAttribute("data-amb-phase", phase);
-    if (wx) d.setAttribute("data-amb-wx", wx);
-    A.state = { place: p, phase: phase, wx: wx };
-    A.autoMode = function () {
-      return d.getAttribute("data-amb-phase") === "night" ? "dark" : "light"; /* the sun decides, not the OS */
-    };
-    /* theme.js (in <head>) declares these with top-level let: global bindings a later classic
-       script may reassign. Every caller (toggle, OS listener, highlight sheets, table-dark,
-       search theme) then follows automatic mode. */
-    if (typeof determineComputedTheme === "function" && typeof determineThemeSetting === "function" && typeof applyTheme === "function" && typeof transTheme === "function") {
-      determineComputedTheme = function () {
-        var s = determineThemeSetting();
-        return s === "system" ? A.autoMode() : s;
-      };
-      A.applyThemeQuiet = function () {
-        var t = transTheme;
-        transTheme = function () {};
-        try {
-          applyTheme();
-        } finally {
-          transTheme = t;
-        }
-      };
-      if (d.getAttribute("data-theme") !== determineComputedTheme()) A.applyThemeQuiet();
-    }
-  } catch (e) {
-    /* never break the page: theme.js and the static palette in site.css still apply */
-  }
-})();
-</script> <script defer src="/assets/ambient/ambient.js?v=15"></script> </div> </footer> <script>
-  window.alFolio = {
-    compatBootstrap: false
-  };
-</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
-    addBackToTop();
-  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
-// get the ninja-keys element
-const ninja = document.querySelector('ninja-keys');
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCRUB: Contact-Based Surface-Frame Estimation for Force–Motion Control with an Armless Quadruped</title>
+  <meta name="author" content="Sourav Selvaraj">
+  <meta name="description" content="An armless Unitree Go1 slides a trunk-mounted tool along a wall or column and works out which way the surface faces from the contact.">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Sourav Selvaraj">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SCRUB: Contact-Based Surface-Frame Estimation for Force–Motion Control with an Armless Quadruped">
+  <meta property="og:description" content="An armless Unitree Go1 slides a trunk-mounted tool along a wall or column and works out which way the surface faces from the contact.">
+  <meta property="og:url" content="https://souravselvaraj.github.io/projects/scrub/">
+  <meta property="og:image" content="https://souravselvaraj.github.io/assets/paper/scrub/og.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCRUB: Contact-Based Surface-Frame Estimation for Force–Motion Control with an Armless Quadruped">
+  <link rel="canonical" href="https://souravselvaraj.github.io/projects/scrub/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 
-// add the home and posts menu items
-ninja.data = [{
-    id: "nav-about",
-    title: "about",
-    section: "Navigation",
-    handler: () => {
-      window.location.href = "/";
-    },
-  },{id: "nav-projects",
-          title: "projects",
-          description: "My research in the ALMaS Research Group at WPI comes first, then other projects on a humanoid, a quadruped, robot arms and a quadrotor.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/projects/";
-          },
-        },{id: "nav-publications",
-          title: "publications",
-          description: "Manuscripts submitted or in preparation, each with its venue and status.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/publications/";
-          },
-        },{id: "nav-cv",
-          title: "CV",
-          description: "My CV as a web page. The icon to the right of the title links to the PDF.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/cv/";
-          },
-        },{id: "nav-blog",
-          title: "blog",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/blog/";
-          },
-        },{id: "nav-photography",
-          title: "photography",
-          description: "A few of my photographs, several taken near the water.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/photography/";
-          },
-        },{id: "post-my-thesis-felt-like-a-movie-until-i-realised-i-didn-t-have-a-plot",
-        
-          title: 'My thesis felt like a movie — Until I realised I didn’t have... <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-        
-        description: "",
-        section: "Posts",
-        handler: () => {
-          
-            window.open("https://medium.com/@krssourav/my-thesis-felt-like-a-movie-until-i-realised-i-didnt-have-a-plot-ba6025a57ada?source=rss-cb5e1a4a5326------2", "_blank");
-          
-        },
-      },{id: "post-what-inception-s-spinning-top-teaches-us-about-stability",
-        
-          title: 'What Inception’s Spinning Top Teaches Us About Stability <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-        
-        description: "",
-        section: "Posts",
-        handler: () => {
-          
-            window.open("https://medium.com/@krssourav/what-inceptions-spinning-top-teaches-us-about-stability-d576c7ff4949?source=rss-cb5e1a4a5326------2", "_blank");
-          
-        },
-      },{id: "news-i-started-my-m-s-in-robotics-engineering-at-wpi-and-joined-the-almas-research-group-to-work-on-legged-robots-with-my-advisor-dr-mahdi-agheli",
-          title: 'I started my M.S. in Robotics Engineering at WPI and joined the ALMaS...',
-          description: "",
-          section: "News",},{id: "news-i-served-as-a-reviewer-for-ieee-transactions-on-automation-science-and-engineering-t-ase",
-          title: 'I served as a reviewer for IEEE Transactions on Automation Science and Engineering...',
-          description: "",
-          section: "News",},{id: "news-from-may-to-august-2026-i-was-a-teaching-assistant-and-lab-curriculum-developer-for-rbe-521-legged-robotics-a-graduate-course-at-wpi-taught-by-dr-mahdi-agheli-i-built-hands-on-lab-modules-for-it-on-the-unitree-go1-and-g1-robots",
-          title: 'From May to August 2026, I was a teaching assistant and lab curriculum...',
-          description: "",
-          section: "News",},{id: "news-i-m-grateful-to-have-been-selected-for-the-dr-glenn-yee-graduate-student-tuition-award-a-merit-based-award-from-wpi-s-robotics-engineering-department-for-fall-2026",
-          title: 'I’m grateful to have been selected for the Dr. Glenn Yee Graduate Student...',
-          description: "",
-          section: "News",},{id: "projects-cadence",
-          title: 'CADENCE',
-          description: "A learned step planner with no fixed gait. Every 40 ms it picks one step, or none, and a model-based controller lands it.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/cadence/";
-            },},{id: "projects-acrobatic-quadrotor-flight",
-          title: 'Acrobatic Quadrotor Flight',
-          description: "Geometric SE(3) control with an L1 adaptive layer for a simulated Crazyflie: a zero-radius roll flip, recovery to hover, and step-torque rejection.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/crazyflie-se3-l1/";
-            },},{id: "projects-flow-matching-policies",
-          title: 'Flow Matching Policies',
-          description: "Conditional Flow Matching policy for robomimic. Success comparable to Diffusion Policy on five simulated tasks, about 11× faster than its 100-step DDPM sampler.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/flow-matching-policies/";
-            },},{id: "projects-bimanual-lifting",
-          title: 'Bimanual Lifting',
-          description: "A Unitree G1 learns to lift a box with both arms in MuJoCo. A lifting policy later ran on the real G1.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/g1-bimanual-lifting/";
-            },},{id: "projects-humanoid-ice-skating",
-          title: 'Humanoid Ice Skating',
-          description: "A simulated Unitree G1 humanoid learns to ice-skate with reinforcement learning, on passive blades that glide along their length and grip sideways.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/g1-ice-skating/";
-            },},{id: "projects-go1-ppo-locomotion",
-          title: 'Go1 PPO Locomotion',
-          description: "PPO walking policies for the Unitree Go1, trained in MuJoCo MJX on MuJoCo Playground&#39;s flat and rough tasks, with a demo on a real Go1.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/go1-ppo-mjx/";
-            },},{id: "projects-revolute",
-          title: 'Revolute',
-          description: "ToastBot, our Revolute 2026 hackathon entry: flow-matching policies for the steps of making toast on a six-joint arm, learned from teleoperation.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/revolute/";
-            },},{id: "projects-scrub",
-          title: 'SCRUB',
-          description: "An armless Unitree Go1 slides a trunk-mounted tool along a wall or column and works out which way the surface faces from the contact.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/scrub/";
-            },},{
-        id: 'social-email',
-        title: 'email',
-        section: 'Socials',
-        handler: () => {
-          window.open("mailto:%73%73%65%6C%76%61%72%61%6A@%77%70%69.%65%64%75", "_blank");
-        },
-      },{
-        id: 'social-github',
-        title: 'GitHub',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://github.com/souravselvaraj", "_blank");
-        },
-      },{
-        id: 'social-linkedin',
-        title: 'LinkedIn',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://www.linkedin.com/in/souravselvaraj", "_blank");
-        },
-      },{
-        id: 'social-cv',
-        title: 'CV',
-        section: 'Socials',
-        handler: () => {
-          window.open("/assets/pdf/Sourav_Selvaraj_CV.pdf", "_blank");
-        },
-      },{
-      id: 'light-theme',
-      title: 'Change theme to light',
-      description: 'Change the theme of the site to Light',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("light");
-      },
-    },
-    {
-      id: 'dark-theme',
-      title: 'Change theme to dark',
-      description: 'Change the theme of the site to Dark',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("dark");
-      },
-    },
-    {
-      id: 'system-theme',
-      title: 'Use system default theme',
-      description: 'Change the theme of the site to System Default',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("system");
-      },
-    },];
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/paper/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/paper/index.css">
+  <script defer src="/assets/paper/fontawesome.all.min.js"></script>
 
-</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
+  <style>
+    /* Page-specific additions to the Nerfies / SPI-Active styles. */
+    body { background: #fff; overflow-x: hidden; }
+
+    .home-link {
+      font-family: 'Google Sans', sans-serif;
+      padding: 1rem 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .home-link a { color: #363636; }
+    .home-link a:hover { text-decoration: underline; }
+
+    /* Authors without a personal page keep the text colour, not the link blue. */
+    .publication-authors .author-plain { color: #4a4a4a; }
+
+    .publication-venue-line {
+      font-family: 'Google Sans', sans-serif;
+      color: #000;
+      margin-top: 0.25rem;
+    }
+
+    /* Responsive 16:9 YouTube embed (index.css uses 53%). */
+    .publication-video { padding-bottom: 56.25%; }
+
+    .paper-media {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #bbb;
+      border-radius: 10px;
+      background: #000;
+    }
+    .paper-figure {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .media-caption {
+      font-size: 0.95rem;
+      color: #4a4a4a;
+      margin-top: 0.6rem;
+      text-align: left;
+    }
+    .media-caption strong { color: #363636; }
+
+    .teaser-text {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 1.15rem;
+      color: #363636;
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+
+    .results-table { margin: 0 auto; }
+    .results-table th, .results-table td { vertical-align: middle; white-space: nowrap; }
+    .results-table td:not(:first-child), .results-table th:not(:first-child) { text-align: center; }
+
+    /* Figures taken from the arXiv paper. Medium ones are capped so small source
+       images are not upscaled and plot text stays at a readable size. */
+    .paper-fig { margin: 1.5rem auto 0; }
+    .paper-fig.is-medium { max-width: 680px; }
+    .paper-fig > .columns { margin-bottom: 0; }
+    .paper-fig > .columns:not(:last-child) { margin-bottom: 0; }
+
+    #BibTeX pre { font-size: 0.85rem; white-space: pre; overflow-x: auto; }
+
+    @media screen and (max-width: 768px) {
+      .publication-title { font-size: 2rem !important; }
+      .title.is-2 { font-size: 1.75rem; }
+      .publication-video { width: 100%; }
+      .section { padding: 2rem 1rem; }
+      .hero-body { padding: 1.5rem 1rem; }
+      .home-link { padding: 1rem 1rem 0; }
+      /* Let table headers wrap so all four columns fit; the scroll container stays as a fallback. */
+      .results-table { font-size: 0.85rem; }
+      .results-table th { white-space: normal; }
+      .results-table th, .results-table td { padding: 0.4em 0.45em; }
+      /* Justified text opens wide gaps in a phone-width column. */
+      .has-text-justified { text-align: left !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/paper/layout.css">
+</head>
+
+<body>
+
+  <nav class="home-link">
+    <a href="/">&larr; Sourav Selvaraj</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">SCRUB: Contact-Based Surface-Frame Estimation for Force–Motion Control with an Armless Quadruped</h1>
+
+            <div class="is-size-4 is-size-5-mobile publication-authors">
+              <span class="author-block"><a href="https://souravselvaraj.github.io/">Sourav Selvaraj</a>,&nbsp;</span>
+              <span class="author-block"><a href="https://juan-pablo-espinosa.github.io/">Juan Pablo Espinosa Chessal</a></span><span class="author-block">,&nbsp;</span>
+              <span class="author-block"><a href="https://www.wpi.edu/people/faculty/mmaghelih">Mahdi Agheli</a></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Worcester Polytechnic Institute</span>
+            </div>
+
+            <div class="is-size-4 is-size-5-mobile publication-venue-line">
+              <i>Under review at IEEE Robotics and Automation Letters (RA-L)</i>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- PDF link. -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2611.06649" target="_blank" rel="noopener"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <!-- arXiv link. -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2611.06649" target="_blank" rel="noopener"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <!-- Video link. -->
+                <span class="link-block">
+                  <a href="https://youtu.be/R2P-cebOBVM" target="_blank" rel="noopener"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser video. -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <!-- Hardware clip from the submission video (background blurred, logos redacted): 8.5 s of the wall, then 9 s of
+             the column, both at 6x speed as labelled in the frame. The full video is behind the Video button. -->
+        <video class="paper-media" src="/assets/paper/scrub/teaser_hw.mp4" autoplay muted loop playsinline
+               aria-label="Unitree Go1 sliding a trunk-mounted tool along a flat OSB wall, then around a drywall column, at 6x speed"></video>
+        <p class="media-caption">Hardware, at 6× speed: along a flat OSB wall, then around a drywall column.</p>
+        <p class="teaser-text">
+          Our armless Unitree Go1 slides a trunk-mounted tool, with a force sensor, along an unmapped wall or column.
+          I lead SCRUB in Dr. Mahdi Agheli's <a href="https://www.wpi.edu/people/faculty/mmaghelih">ALMaS Research Group</a> at <a href="https://www.wpi.edu/">WPI</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract (verbatim from arXiv:2611.06649). -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-12">
+          <h2 class="title is-2">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>Wiping, sanding, and inspection robots press a sliding tool on a surface with controlled force. Controlling that force needs the surface normal, which is unknown on real-world, unmapped surfaces. Surface-normal estimators can help estimate the surface normal, but they either need a friction model or assume that the instantaneous tool velocity lies along the surface; however, walking violates this assumption. We propose SCRUB, a contact-based surface-frame estimator, which lets an armless quadruped slide a body-mounted tool along near-vertical surfaces in the absence of known, axis-aligned, or vision-predicted normals. SCRUB's predictive controller presses and slides the tool using a Kalman-filter estimate of the normal from two cues: 1) A force cue measures the estimate's tilt across the motion. If friction directly opposes the motion, the cue is zero exactly when that tilt is zero, for any friction coefficient. However, if the cue's sliding direction is wrong, friction appears as a false tilt. 2) A velocity cue measures tilt along the motion. Walking and pressing move the tool in and out. SCRUB therefore subtracts the commanded press rate from the tool velocity, averages the result over each gait cycle, and treats this mean as lying along the surface. On Unitree Go1 hardware at nominal speed and load, SCRUB completed every wall traverse and column orbit. No orbit completed with either cue removed, without gait averaging, or with a fixed normal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method. -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-2 has-text-centered">Method</h2>
+      <div class="content has-text-justified">
+        <p>
+          To hold a steady push, the robot must know which way the surface faces, and on a column that direction keeps turning.
+          SCRUB estimates it from two contact cues.
+          One is the measured force, which Focchi and colleagues used for a sliding quadruped foot.
+          The other is the tool's velocity, which should lie in the surface, as in earlier estimators for robot arms.
+        </p>
+      </div>
+
+      <figure>
+        <a href="/assets/paper/scrub/architecture.png"><img class="paper-figure" src="/assets/paper/scrub/architecture.png" width="1854" height="897"
+             alt="Block diagram of SCRUB. (a) Surface estimation: a force row, a velocity and path block, and a frame update feed a local surface chart. (b) Surface-frame control: an MPC wrench reference, whole-body control and a depth reference. (c) Robot and sensing: the Go1 with its tool. Contact force and robot state feed back to estimation."></a>
+        <figcaption class="media-caption">
+          <strong>SCRUB overview.</strong> Photo in (c): background removed. (Fig.&nbsp;2)
+        </figcaption>
+      </figure>
+
+      <div class="content has-text-justified" style="margin-top: 1.5rem;">
+        <p>
+          My first estimator trusted the velocity cue at every instant.
+          But the tool is fixed to the trunk, so it moved in and out with every step.
+          The estimator read that as the surface turning, and the Go1 fell while circling the column.
+          Dropping velocity would leave the tilt along the slide unknown.
+          Instead, I subtracted the commanded inward push and averaged the leftover motion over each gait cycle, so steady stepping mostly cancels out.
+          I also extended the Go1's OCS2 MPC to plan the push with the body's motion.
+        </p>
+      </div>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">The two cues</h3>
+      <div class="columns">
+        <div class="column">
+          <video class="paper-media" src="/assets/paper/scrub/force_cue.mp4" poster="/assets/paper/scrub/force_cue_poster.jpg"
+                 controls muted playsinline preload="metadata"
+                 aria-label="Animation of the force cue, schematic with exaggerated tilts"></video>
+          <p class="media-caption">
+            <strong>Force cue</strong> (schematic, tilts exaggerated).
+          </p>
+        </div>
+        <div class="column">
+          <video class="paper-media" src="/assets/paper/scrub/velocity_cue.mp4" poster="/assets/paper/scrub/velocity_cue_poster.jpg"
+                 controls muted playsinline preload="metadata"
+                 aria-label="Animation of the velocity cue, schematic with exaggerated tilts"></video>
+          <p class="media-caption">
+            <strong>Velocity cue</strong> (schematic, tilts exaggerated).
+          </p>
+        </div>
+      </div>
+
+      <!-- Fig. 3 of arXiv:2611.06649 (TikZ, sections/fig_cues.tex), cropped from page 3 of the arXiv PDF. -->
+      <figure class="paper-fig is-medium">
+        <a href="/assets/paper/scrub/estimator_cues.png"><img class="paper-figure" src="/assets/paper/scrub/estimator_cues.png" width="1471" height="998" decoding="async"
+             alt="Two-row diagram of the estimator cues. (a) Left: the Go1 presses its tool on a wall, with measured force f_e and estimated sliding direction u-hat_m. Right, side view: the true sliding plane (orange) and the estimated plane (blue) seen edge-on, with load F_n, drag F_t into the page, the residual r_f, and cross-slide tilt theta_m. (b) Left: the Go1 slides its tool around a column. Right, top view: the tool moves from t_0 to t_1, and the prior normal n-hat-minus is offset from the true normal n by along-slide tilt theta_u."></a>
+        <figcaption class="media-caption">
+          <strong>Estimator cues</strong> (tilts exaggerated). (a) Drag <i>F</i><sub>t</sub> acts into the page, so <i>f</i><sub>e</sub> stays in the true (orange) plane, and the force-row residual <i>r</i><sub>f</sub> measures cross-slide tilt <i>&theta;</i><sub>m</sub>.
+          (b) Without press motion, the displacement is ideally perpendicular to <i>n</i> at mid-window.
+          The prior <i>n&#770;</i><sup>&minus;</sup> deviates from this right angle by along-slide tilt <i>&theta;</i><sub>u</sub>. (Fig.&nbsp;3)
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Hardware results. -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-2 has-text-centered">Hardware results</h2>
+
+      <div class="columns">
+        <div class="column">
+          <h3 class="title is-4 has-text-centered" style="margin-bottom: 0.75rem;">Wall</h3>
+          <video class="paper-media" src="/assets/paper/scrub/wall.mp4" poster="/assets/paper/scrub/wall_poster.jpg"
+                 autoplay muted loop playsinline
+                 aria-label="Unitree Go1 sliding its trunk-mounted tool along a flat OSB wall"></video>
+        </div>
+        <div class="column">
+          <h3 class="title is-4 has-text-centered" style="margin-bottom: 0.75rem;">Column</h3>
+          <video class="paper-media" src="/assets/paper/scrub/column.mp4" poster="/assets/paper/scrub/column_poster.jpg"
+                 autoplay muted loop playsinline
+                 aria-label="Unitree Go1 moving around a drywall column with its tool against the surface"></video>
+        </div>
+      </div>
+
+      <div class="content has-text-justified" style="margin-top: 1.5rem;">
+        <p>
+          We tested on a wall and a column at a commanded 12 mm/s with a 10 N target.
+          Each value is the median of five trials, with normal error measured against a tape-measured model of each surface.
+        </p>
+      </div>
+
+      <div class="table-container">
+        <table class="table is-striped results-table">
+          <thead>
+            <tr>
+              <th>Surface</th>
+              <th>Trials completed</th>
+              <th>Surface-normal error (RMS)</th>
+              <th>Force error (RMS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wall (OSB)</td>
+              <td><strong>5/5</strong></td>
+              <td><strong>2.29°</strong></td>
+              <td><strong>2.97 N</strong></td>
+            </tr>
+            <tr>
+              <td>Column (drywall)</td>
+              <td><strong>5/5</strong></td>
+              <td><strong>2.48°</strong></td>
+              <td><strong>2.06 N</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content has-text-justified" style="margin-top: 1.5rem;">
+        <p>All ten trials finished without a fall.</p>
+      </div>
+
+      <!-- Fig. 5 of arXiv:2611.06649, cropped from page 6 of the arXiv PDF (keeps the (a)-(j) panel letters)
+           and split at the centre gutter so each half stays legible when the columns stack on phones. -->
+      <figure class="paper-fig">
+        <div class="columns">
+          <div class="column">
+            <a href="/assets/paper/scrub/example_trials_wall.png"><img class="paper-figure" src="/assets/paper/scrub/example_trials_wall.png" width="964" height="1383" decoding="async"
+                 alt="Five stacked plots for one flat-wall trial over about 90 seconds. (a) A straight tool path about 1 m long. (b) Force close to the 10 N target. (c) Speed rising to the 12 mm/s target. (d) Normal error near 2.5 degrees, RMSE 2.5 degrees. (e) Estimated curvature stepping between 0 and about 1.2 per metre against a zero target."></a>
+          </div>
+          <div class="column">
+            <a href="/assets/paper/scrub/example_trials_column.png"><img class="paper-figure" src="/assets/paper/scrub/example_trials_column.png" width="964" height="1383" decoding="async"
+                 alt="Five stacked plots for one drywall-column trial over about 175 seconds. (f) A circular tool path around the 0.303 m radius column, where start equals end. (g) Force close to the 10 N target. (h) Speed just under the 12 mm/s target. (i) Normal error mostly between 1 and 5 degrees, RMSE 2.7 degrees. (j) Estimated curvature stepping around the true 3.3 per metre."></a>
+          </div>
+        </div>
+        <figcaption class="media-caption">
+          <strong>Example trials.</strong> Wall (a)–(e) and column (f)–(j) trials to completion. Force panels shade the &plusmn;2&nbsp;N band.
+          Black lines mark targets, dashed for the true curvature.
+          Force, speed, and normal error use a 0.1&nbsp;s display window. Normal-error RMSE is for this trial. (Fig.&nbsp;5)
+        </figcaption>
+      </figure>
+
+      <h3 class="title is-4" style="margin-top: 2rem;">Ablations</h3>
+      <div class="content has-text-justified">
+        <p>
+          On the column, no estimator ablation completed a lap in five trials, each with its own tuning.
+          That includes freezing the normal at first contact, removing either cue, and subtracting the push without averaging.
+          An earlier friction-fitting method, reimplemented in place of the force cue, also completed none.
+        </p>
+      </div>
+
+      <h3 class="title is-4" style="margin-top: 2rem;">Speed and load sweep</h3>
+      <div class="content has-text-justified">
+        <p>Across 8 to 16 mm/s and 5 to 15 N targets, SCRUB completed 89 of 90 trials without retuning.</p>
+      </div>
+
+      <!-- Fig. 6 of arXiv:2611.06649 (assets/fig_rq5_sweep.pdf, rendered at 400 dpi). -->
+      <figure class="paper-fig is-medium">
+        <a href="/assets/paper/scrub/speed_load_sweep.png"><img class="paper-figure" src="/assets/paper/scrub/speed_load_sweep.png" width="1336" height="544" decoding="async"
+             alt="Two heat maps of median vertical-tilt RMSE in degrees, by task load (5, 10, 15 N) and commanded speed (8, 12, 16 mm/s). (a) Column: 1.0 to 2.0 degrees, highest at 15 N; the 12 mm/s, 5 N cell has a dashed box. (b) Wall: 1.9 to 2.5 degrees."></a>
+        <figcaption class="media-caption">
+          <strong>Speed and load sweep.</strong> Median vertical-tilt RMSE of five trials per cell. Dashed box: the cell with one fall. (Fig.&nbsp;6)
+        </figcaption>
+      </figure>
+
+      <h3 class="title is-4" style="margin-top: 2rem;">Limitations</h3>
+      <div class="content has-text-justified">
+        <p>
+          Five trials per condition is a small sample.
+          The commanded speed and the planner's friction setting came from SCRUB's own runs, so they may favor it.
+          SCRUB needs a force sensor and assumes the tool slides.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@article{selvaraj2026scrub,
+  title={SCRUB: Contact-Based Surface-Frame Estimation for Force--Motion Control with an Armless Quadruped},
+  author={Selvaraj, Sourav and Espinosa Chessal, Juan Pablo and Agheli, Mahdi},
+  journal={arXiv preprint arXiv:2611.06649},
+  year={2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <p class="is-size-7 has-text-grey">Template: <a class="has-text-grey" href="https://nerfies.github.io/">Nerfies</a> (<a class="has-text-grey" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

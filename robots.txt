@@ -1,4 +1,2 @@
 User-agent: *
 Disallow:
-
-Sitemap: https://souravselvaraj.github.io/sitemap.xml

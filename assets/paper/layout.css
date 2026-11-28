@@ -1,0 +1,54 @@
+/* Shared layout for the paper pages (projects/scrub.html, projects/cadence.html), loaded after each page's own
+   <style> block so these rules win. Goal: one content column per section. Paragraphs, tables and figures share the
+   same left and right edges. Each figure is centred, and its caption is centred directly under it in one style. */
+
+/* Text columns use the full container width (960 px on desktop), the same width as the figures. */
+.section .column.is-four-fifths,
+.section .column.is-two-thirds {
+  flex: none;
+  width: 100%;
+}
+
+/* No figure runs past the text column any more. A Bulma .columns row keeps its usual -0.75rem gutter offset,
+   so its two halves still line up with the text edges. */
+.paper-figure.is-breakout {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.figure-pair.is-breakout {
+  margin-left: -0.75rem !important;
+  margin-right: -0.75rem !important;
+}
+
+/* Figures sit centred in the column. Narrow ones keep their cap (set per page) so plot text is not upscaled. */
+.paper-fig,
+.paper-figure {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.paper-fig img,
+.paper-figure img {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* One caption style on both pages: small, grey, centred under its figure or video. */
+.media-caption,
+.paper-caption {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #555;
+  text-align: center !important;
+  margin: 0.6rem auto 1.5rem;
+  max-width: 760px;
+}
+.media-caption strong,
+.paper-caption strong {
+  color: #363636;
+}
+
+/* Tables span the text column like the paragraphs around them. */
+.section .table-container {
+  width: 100%;
+}
