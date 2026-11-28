@@ -1,5 +1,0 @@
-# Maps venue abbreviations (abbr field in papers.bib) to URLs and badge colors.
-# Example:
-# "RA-L":
-#   url: https://www.ieee-ras.org/publications/ra-l
-#   color: "#00369f"

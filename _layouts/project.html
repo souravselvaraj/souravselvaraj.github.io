@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title }} | Sourav Selvaraj</title>
+    <meta name="author" content="Sourav Selvaraj">
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ page.img | default: 'assets/img/og-preview.jpg' | prepend: '/' | absolute_url }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="{{ '/stylesheet.css' | relative_url }}">
+  </head>
+
+  <body>
+    <main class="project">
+      <nav class="project-nav"><a href="{{ '/' | relative_url }}">&larr; Sourav Selvaraj</a></nav>
+      <h1>{{ page.title }}</h1>
+      {{ content }}
+      <footer class="site-footer">
+        <p>Template from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.</p>
+      </footer>
+    </main>
+  </body>
+</html>
